@@ -1,0 +1,77 @@
+/* "New calculators" banner shown inside the Experiment tab on the home page. */
+.calc-promo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--token-spacing-24pt);
+    padding: var(--token-spacing-24pt);
+    border: 1px solid var(--token-stroke-green);
+    border-radius: var(--token-corner-radius-12pt);
+    background: var(--green-950);
+    color: var(--token-text-primary);
+    animation: calc-promo-glow 2.8s ease-in-out infinite;
+}
+
+/* The tab script only swaps the cards, so hide the banner on Resource here. */
+.tabs:has(.tab[data-tab="resource"].active) + .calc-promo {
+    display: none;
+}
+
+.calc-promo-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--token-spacing-4pt);
+}
+
+.calc-promo-title {
+    font-family: var(--font-typeface-display), sans-serif;
+    font-weight: var(--font-weight-700);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+}
+
+.calc-promo-description {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-18);
+    color: var(--token-text-secondary);
+}
+
+.calc-promo-cta {
+    flex-shrink: 0;
+    padding: var(--values-12px) var(--values-24px);
+    border-radius: var(--values-8px);
+    background: var(--token-button-primary);
+    color: var(--token-text-primary-alt);
+    font-weight: var(--font-weight-700);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-18);
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.calc-promo:hover .calc-promo-cta {
+    background: var(--green-200);
+}
+
+.calc-promo:focus-visible {
+    outline: 3px solid var(--green-100);
+    outline-offset: 4px;
+}
+
+@keyframes calc-promo-glow {
+    0%, 100% { box-shadow: 0 0 6px rgba(174, 208, 182, 0.2); }
+    50% { box-shadow: 0 0 26px rgba(174, 208, 182, 0.55); }
+}
+
+@media (max-width: 768px) {
+    .calc-promo {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--values-16px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calc-promo { animation: none; }
+}
